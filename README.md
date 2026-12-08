@@ -2,7 +2,7 @@
 
 An educational **retrieval-augmented generation (RAG)** chatbot for asking questions about Tableau course material. It loads a PDF, chunks the text, creates local sentence-transformer embeddings, retrieves relevant passages from Chroma, and uses Google Gemini through LangChain to answer from that context.
 
-> **Portfolio project:** Completed while following DataCamp's *Build Chat Applications with OpenAI and LangChain* course. The course uses OpenAI; I adapted the chatbot to Google Gemini because it was available to me with a free API option. This is my learning project—not an official DataCamp project or endorsement.
+> **Portfolio project:** Completed while following DataCamp's *Build Chat Applications with OpenAI and LangChain* course. The course uses OpenAI; I adapted the chatbot to Google Gemini because it was available to me with a free API option. This is my learning project not an official DataCamp project or endorsement.
 
 ## What it demonstrates
 
@@ -62,8 +62,8 @@ GEMINI_MODEL=gemini-2.5-flash
 
 The model setting is optional; the notebook uses `gemini-2.5-flash` by default. Change it to a model currently available to your Google AI API account if needed. Model availability and free-tier quotas can vary. **Never commit `.env` or paste a real API key into the notebook.** `.env` is ignored by Git.
 
-## Run the notebook
-
+## Usage
+**1. Build the vector index (Jupyter Notebook)**
 From the repository root, launch Jupyter:
 
 ```bash
@@ -72,11 +72,22 @@ jupyter notebook
 
 Open `tableau_chatbot_project/LangChain_Project_Gemini.ipynb`, choose the kernel from `.venv`, and run cells from top to bottom. On first run, the embedding model downloads and the notebook builds the local Chroma store; later runs add/update document chunks in that store. The PDF path is resolved relative to the notebook file, so you can launch Jupyter from the root as shown.
 
-If you change the PDF and want a clean index, stop the notebook, delete `tableau_chatbot_project/chroma_db/`, then rerun the notebook. Do not delete the existing `intro-to-tableau/` directory unless you no longer need the previously committed database files.
+If you change the PDF and want a clean index, stop the notebook, delete `tableau_chatbot_project/chroma_db/`, then rerun the notebook.
 
+**2. Launch the interactive web app (Streamlit)**
+Once chroma_db/ has been created by the notebook, start the Streamlit web interface:
+
+```Bash
+streamlit run tableau_chatbot_project/app.py
+```
+Open the local URL displayed in your terminal (typically http://localhost:8501), type a question into the input box, and expand Retrieved Source Pages beneath the answer to inspect the exact PDF page numbers used.
+
+(Optional) To deploy on Streamlit Community Cloud, include chroma_db/ in your repository and add GOOGLE_API_KEY and GEMINI_MODEL in your app's Secrets settings rather than committing .env.
 ## Example question
 
-The notebook's sample question asks why `SUM` is used when calculating GM% in the lecture about adding a custom calculation. Try your own Tableau question and check the listed source pages against the PDF.
+**In-scope:** "Why do we use SUM when calculating GM%?" — Retrieves passages from the custom calculation lecture and cites the exact source pages.
+
+**Out-of-scope (guardrail check):** "How do I configure Kubernetes clusters?" — Demonstrates that the assistant declines to invent answers when the course PDF does not cover a topic.
 
 ## Certificate
 
@@ -86,7 +97,7 @@ I earned a **Certificate of Achievement** after completing DataCamp's *Build Cha
 
 ## Known scope and next steps
 
-This is a learning prototype, not a production chatbot. It currently runs in a notebook and has no web interface, automated test suite, or evaluation benchmark. Possible next improvements include adding tests and retrieval-quality evaluation, a simple Streamlit UI, and dependency version pins after validating a clean environment.
+This is a learning prototype, not a production chatbot. It includes a Jupyter indexing pipeline and a single-turn Streamlit Q&A interface, without automated unit tests or a retrieval evaluation benchmark. Possible next improvements include adding conversational chat history (st.chat_message), automated retrieval evaluation, and pinned dependency versions in requirements.txt.
 
 ## License
 
