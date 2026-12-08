@@ -1,0 +1,15 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Jupyter local files
+.ipynb_checkpoints/
+
+# Generated vector database and model artifacts
+**/chroma_db/
+**/chroma_db/**
