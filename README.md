@@ -15,19 +15,14 @@ An educational **retrieval-augmented generation (RAG)** chatbot for asking quest
 
 **Domain:** Generative AI / LLM application development, especially RAG, document question answering, semantic search, and LangChain. Tableau is the example subject domain.
 
-## Screenshots
+## Demo Screenshots
 
-### Streamlit chatbot interface
+### 1. Grounded Answer with Source Citations
+![Grounded Answer Demo](demo_grounded_answer.png)
 
-![Streamlit chatbot interface](<Capture d'écran 2026-12-08 183529.png>)
+### 2. Anti-Hallucination Guardrail (Out-of-Scope Query)
+![Out-of-Scope Guardrail Demo](hulciation.png)
 
-### Chatbot question and answer example
-
-![Chatbot question and answer example](<Capture d'écran 2026-12-08 183631.png>)
-
-### Project workflow overview
-
-![Project workflow overview](hulciation.png)
 
 ## Repository structure
 
