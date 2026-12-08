@@ -80,7 +80,9 @@ The notebook's sample question asks why `SUM` is used when calculating GM% in th
 
 ## Certificate
 
-I earned a **Certificate of Achievement** after completing DataCamp's *Build Chat Applications with OpenAI and LangChain* course. The certificate is for course completion; this repository showcases my adaptation of the course concepts to Gemini. Add a link or image for the certificate here if you want to make it verifiable.
+I earned a **Certificate of Achievement** after completing DataCamp's *Build Chat Applications with OpenAI and LangChain* course. The certificate is for course completion; this repository showcases my adaptation of the course concepts to Gemini. 
+***Certification Link:*** https://learn.365datascience.com/c/07a05d50f1/
+
 
 ## Known scope and next steps
 
