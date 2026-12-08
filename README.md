@@ -21,7 +21,7 @@ An educational **retrieval-augmented generation (RAG)** chatbot for asking quest
 ![Grounded Answer Demo](demo_grounded_answer.png)
 
 ### 2. Anti-Hallucination Guardrail (Out-of-Scope Query)
-![Out-of-Scope Guardrail Demo](hulciation.png)
+![Out-of-Scope Guardrail Demo](Anti-Hallucination_Guardrail.png)
 
 
 ## Repository structure
